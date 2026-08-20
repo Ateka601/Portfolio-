@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ateka Fahim | Senior Frontend Developer</title>
+    
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. DESIGN SYSTEM & BASE STYLES
+           ========================================== */
+        :root {
+            --primary: #5C1A1B;      /* Deep Maroon / Burgundy */
+            --primary-dark: #421213; /* Darker Maroon for depth */
+            --secondary: #F5EFE6;    /* Cream / Beige */
+            --accent: #D4B996;       /* Gold / Taupe */
+            --accent-hover: #C2A580; /* Darker Gold */
+            --text-dark: #2C2C2C;    /* Charcoal Text */
+            --text-light: #FFFFFF;   /* Pure White */
+            --text-muted: #7A7A7A;   /* Muted Grey */
+            --card-bg: #FFFFFF;      /* Card Background */
+            --shadow-soft: 0 10px 30px rgba(92, 26, 27, 0.08);
+            --shadow-hover: 0 15px 35px rgba(92, 26, 27, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--secondary);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        /* Utility Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .btn-gold {
+            background-color: var(--accent);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 185, 150, 0.4);
+        }
+
+        .btn-maroon {
+            background-color: var(--primary);
+            color: var(--text-light);
+        }
+
+        .btn-maroon:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(92, 26, 27, 0.3);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--text-light);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================
+           2. NAVIGATION
+           ========================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(245, 239, 230, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(92, 26, 27, 0.05);
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-soft);
+            padding: 0.8rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 400;
+            margin-left: 5px;
+            border-left: 1px solid var(--accent);
+            padding-left: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* ==========================================
+           3. HERO SECTION (Single Column Text Focus)
+           ========================================== */
+        .hero {
+            min-height: 100vh;
+            padding-top: 8rem;
+            display: flex;
+            align-items: center;
+            background: var(--secondary);
+            text-align: center;
+        }
+
+        .hero-text {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-text h2 {
+            font-size: 1.5rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================
+           4. ABOUT ME SECTION (Single Column Text Focus)
+           ========================================== */
+        .about-section {
+            background-color: var(--primary);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .about-section .section-title {
+            color: var(--text-light);
+        }
+
+        .about-section .section-subtitle {
+            color: var(--accent);
+        }
+
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-text p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 185, 150, 0.2);
+            text-align: center;
+        }
+
+        .stat-item i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ==========================================
+           5. PROJECTS SECTION
+           ========================================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(92, 26, 27, 0.05);
+            padding: 2rem; /* Added internal padding instead of an image wrapper */
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-content {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            line-height: 1.7;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .tag {
+            background-color: var(--secondary);
+            color: var(--primary);
+            font-size: 0.75rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: auto; /* Push links to bottom of card */
+        }
+
+        .project-links .btn {
+            padding: 0.7rem 1.2rem;
+            font-size: 0.85rem;
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* ==========================================
+           6. SKILLS SECTION
+           ========================================== */
+        .skills-section {
+            background-color: #EDE6DB;
+        }
+
+        .skills-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.8rem;
+        }
+
+        .skill-item {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .skill-name {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .skill-name i {
+            font-size: 1.4rem;
+            color: var(--accent);
+            width: 24px;
+            text-align: center;
+        }
+
+        .skill-percentage {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .progress-bar-bg {
+            height: 10px;
+            background-color: var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.1, 0.42, 0.41, 1);
+        }
+
+        /* ==========================================
+           7. CONTACT SECTION
+           ========================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .contact-info p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.5rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .contact-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(212, 185, 150, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .contact-text span {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-text a, .contact-text p {
+            margin: 0;
+            font-weight: 500;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid rgba(212, 185, 150, 0.2);
+            padding-top: 2rem;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 185, 150, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form-container {
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background-color: #FAF8F5;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(92, 26, 27, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-status {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            text-align: center;
+            display: none;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .form-status.success {
+            color: #2e7d32;
+            background-color: #e8f5e9;
+            display: block;
+        }
+
+        .form-status.error {
+            color: #d32f2f;
+            background-color: #ffebee;
+            display: block;
+        }
+
+        /* ==========================================
+           8. FOOTER
+           ========================================= = */
+        .footer {
+            background-color: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 2.5rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(212, 185, 150, 0.1);
+        }
+
+        .footer p {
+            font-size: 0.9rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-socials a {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .footer-socials a:hover {
+            color: var(--text-light);
+        }
+
+        /* ==========================================
+           9. SCROLL ANIMATIONS & RESPONSIVE
+           ========================================== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 992px) {
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--secondary);
+                flex-direction: column;
+                justify-content: center;
+                transition: var(--transition);
+                box-shadow: var(--shadow-soft);
+                padding: 2rem;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero {
+                padding-top: 6rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                border-top: none;
+                margin-top: 2rem;
+                padding-top: 0;
+            }
+
+            .stat-item {
+                border-bottom: 1px solid rgba(212, 185, 150, 0.1);
+                padding-bottom: 1.5rem;
+            }
+
+            .stat-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+            
+            .contact-form-container {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         NAVBAR
+         ========================================== -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Ateka Fahim <span>Senior Frontend</span></a>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="btn btn-gold">Hire Me</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         HERO SECTION (Text Focused, No Image)
+         ========================================== -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text fade-in">
+                <h1>Hi, I'm Ateka Fahim</h1>
+                <h2>Architecting Beautiful, Scalable & User-Centric Digital Solutions</h2>
+                <p>Senior Frontend Developer & UI/UX Designer specializing in building pixel-perfect, responsive web applications that merge high-end aesthetics with flawless technical execution.</p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-maroon"><i class="fa-solid fa-briefcase"></i> View My Work</a>
+                    <a href="#contact" class="btn btn-outline"><i class="fa-envelope fa-regular"></i> Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ABOUT ME SECTION (Text Focused, No Image)
+         ========================================== -->
+    <section class="section-padding about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">Code Artisan & Design Strategist</p>
+
+            <div class="about-text fade-in">
+                <p>I am a highly motivated Senior Frontend Developer and UI/UX Designer driven by the challenge of translating complex requirements into elegant, high-performance digital interfaces. My philosophy centers on user-first engineering, ensuring that every line of code contributes directly to a seamless and intuitive user experience.</p>
+                <p>With expertise across the full modern frontend landscape—from advanced JavaScript and modern frameworks to responsive CSS architectures and UI design principles—I bridges the gap between vision and reality, creating products that are both robust and beautiful.</p>
+                
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-code"></i>
+                        <h3>10+</h3>
+                        <p>Enterprise Projects</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <h3>100%</h3>
+                        <p>Responsive Designs</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fa-solid fa-rocket"></i>
+                        <h3>Focused</h3>
+                        <p>Performance & Scalability</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PROJECTS SECTION (No Image Placeholders)
+         ========================================== -->
+    <section class="section-padding" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Technical Execution & Design Prowess</p>
+
+            <div class="projects-grid">
+                
+                <!-- Project 1 -->
+                <div class="project-card fade-in">
+                    <div class="project-content">
+                        <h3 class="project-title">Velvet and Abode</h3>
+                        <p class="project-desc">A luxury interior design platform featuring an immersive user interface and integrated product showcase.</p>
+                        <div class="project-tags">
+                            <span class="tag">JavaScript (ES6+)</span>
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3 (BEM)</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://ateka601.github.io/Velvet-and-abode/" target="_blank" class="btn btn-maroon"><i class="fa-solid fa-link"></i> Live Demo</a>
+                            <a href="https://github.com/ateka601/Velvet-and-abode" target="_blank" class="btn btn-outline"><i class="fa-brands fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card fade-in">
+                    <div class="project-content">
+                        <h3 class="project-title">Urban Brew Co.</h3>
+                        <p class="project-desc">A modern e-commerce landing page for a specialized coffee shop, focusing on mobile-first design and conversion optimization.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS Grid</span>
+                            <span class="tag">UI/UX</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://ateka601.github.io/Coffee-shop-website/" target="_blank" class="btn btn-maroon"><i class="fa-solid fa-link"></i> Live Demo</a>
+                            <a href="https://github.com/ateka601/Coffee-shop-website" target="_blank" class="btn btn-outline"><i class="fa-brands fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card fade-in">
+                    <div class="project-content">
+                        <h3 class="project-title">Haven Wellness</h3>
+                        <p class="project-desc">A progressive web application UI designed to promote mental wellness and mindfulness, with a focus on tranquility and user flow.</p>
+                        <div class="project-tags">
+                            <span class="tag">CSS Flexbox</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Mobile Web</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://ateka601.github.io/haven-wellness-app/" target="_blank" class="btn btn-maroon"><i class="fa-solid fa-link"></i> Live Demo</a>
+                            <a href="https://github.com/ateka601/haven-wellness-app" target="_blank" class="btn btn-outline"><i class="fa-brands fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card fade-in">
+                    <div class="project-content">
+                        <h3 class="project-title">Taskflow Pro</h3>
+                        <p class="project-desc">A complex task management dashboard utilizing advanced JavaScript for real-time updates and interactive drag-and-drop features.</p>
+                        <div class="project-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Dashboard UI</span>
+                            <span class="tag">Interactive</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://ateka601.github.io/Taskflow/" target="_blank" class="btn btn-maroon"><i class="fa-solid fa-link"></i> Live Demo</a>
+                            <a href="https://github.com/ateka601/Taskflow" target="_blank" class="btn btn-outline"><i class="fa-brands fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card fade-in">
+                    <div class="project-content">
+                        <h3 class="project-title">Masionelle Ecom</h3>
+                        <p class="project-desc">A fully responsive high-end e-commerce frontend architecture, including detailed product cataloging and cart functionality.</p>
+                        <div class="project-tags">
+                            <span class="tag">E-Commerce</span>
+                            <span class="tag">Responsive</span>
+                            <span class="tag">JS Cart</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://ateka601.github.io/Masionelle-ecommerce-website/" target="_blank" class="btn btn-maroon"><i class="fa-solid fa-link"></i> Live Demo</a>
+                            <a href="https://github.com/ateka601/Masionelle-ecommerce-website" target="_blank" class="btn btn-outline"><i class="fa-brands fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SKILLS SECTION
+         ========================================== -->
+    <section class="section-padding skills-section" id="skills">
+        <div class="container">
+            <h2 class="section-title">Core Competencies</h2>
+            <p class="section-subtitle">Technical Stack & Proficiency</p>
+
+            <div class="skills-grid">
+                
+                <div class="skill-item fade-in">
+                    <div class="skill-info">
+                        <span class="skill-name"><i class="fa-brands fa-html5"></i> HTML5 (Semantic & Accessible)</span>
+                        <span class="skill-percentage">98%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar" data-progress="98%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item fade-in">
+                    <div class="skill-info">
+                        <span class="skill-name"><i class="fa-brands fa-css3-alt"></i> CSS3 (SCSS / Grid / Flex / BEM)</span>
+                        <span class="skill-percentage">95%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar" data-progress="95%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item fade-in">
+                    <div class="skill-info">
+                        <span class="skill-name"><i class="fa-brands fa-js"></i> JavaScript (ES6+ / Async)</span>
+                        <span class="skill-percentage">92%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar" data-progress="92%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item fade-in">
+                    <div class="skill-info">
+                        <span class="skill-name"><i class="fa-brands fa-react"></i> React (Hooks / State Management)</span>
+                        <span class="skill-percentage">88%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar" data-progress="88%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item fade-in">
+                    <div class="skill-info">
+                        <span class="skill-name"><i class="fa-solid fa-rocket"></i> Tailwind CSS / Frameworks</span>
+                        <span class="skill-percentage">90%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar" data-progress="90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item fade-in">
+                    <div class="skill-info">
+                        <span class="skill-name"><i class="fa-brands fa-git-alt"></i> Git (Version Control & Collaboration)</span>
+                        <span class="skill-percentage">95%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar" data-progress="95%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item fade-in">
+                    <div class="skill-info">
+                        <span class="skill-name"><i class="fa-brands fa-figma"></i> Figma (UI/UX Design Systems)</span>
+                        <span class="skill-percentage">92%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar" data-progress="92%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT SECTION
+         ========================================== -->
+    <section class="section-padding" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Let's Discuss Your Next Strategic Initiative</p>
+
+            <div class="contact-grid">
+                
+                <div class="contact-info fade-in">
+                    <h3>Strategic Partnership</h3>
+                    <p>Whether you're looking to build a high-performance application from scratch, optimize an existing interface, or require strategic engineering consultation, I am ready to help you achieve your digital goals.</p>
+
+                    <div class="contact-detail-item">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <span>Primary Email</span>
+                            <a href="mailto:atekafahim50@Gmail.com">atekafahim50@Gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="contact-text">
+                            <span>Location</span>
+                            <p>Global Engagement (Remote / Hybrid)</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://github.com/ateka601" target="_blank" class="social-btn" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-btn" title="Twitter/X"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form-container fade-in">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Jane Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Corporate Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="jane.doe@company.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Project Inquiry or Message</label>
+                            <textarea id="message" class="form-control" placeholder="Briefly describe your requirements or inquiry..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-maroon" style="width: 100%; justify-content: center; padding: 1rem;">
+                            <i class="fa-solid fa-paper-plane"></i> Send Inquire
+                        </button>
+
+                        <div id="form-status" class="form-status"></div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-socials">
+                <a href="https://github.com/ateka601" target="_blank"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+            <p>&copy; <span id="year"></span> Ateka Fahim. All Rights Reserved. Engineering meets Elegance.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIC
+         ========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. DYNAMIC YEAR IN FOOTER
+            // Updates the copyright year automatically.
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // 2. MOBILE NAVIGATION TOGGLE
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                if (navLinks.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // 3. CLOSE MOBILE MENU ON LINK CLICK
+            // Ensures the menu closes when a section link is selected.
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if(navLinks.classList.contains('active')){
+                        navLinks.classList.remove('active');
+                        const icon = hamburger.querySelector('i');
+                        icon.classList.remove('fa-xmark');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            });
+
+            // 4. STICKY NAVBAR EFFECT
+            // Adds a shadow when scrolling past the top.
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // 5. INTERSECTION OBSERVER FOR FADE-IN ANIMATIONS
+            // Triggers elements to appear when scrolled into view.
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            const appearOptions = {
+                threshold: 0.15, // Trigger when 15% visible
+                rootMargin: "0px 0px -50px 0px" // Slight offset from bottom
+            };
+
+            const appearOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    
+                    entry.target.classList.add('appear');
+
+                    // 6. ANIMATE PROGRESS BARS
+                    // If entry is skill-item, trigger the progress bar width animation.
+                    if (entry.target.classList.contains('skill-item')) {
+                        const bar = entry.target.querySelector('.progress-bar');
+                        if (bar) {
+                            bar.style.width = bar.getAttribute('data-progress');
+                        }
+                    }
+
+                    observer.unobserve(entry.target);
+                });
+            }, appearOptions);
+
+            fadeElements.forEach(element => {
+                appearOnScroll.observe(element);
+            });
+
+            // 7. CONTACT FORM VALIDATION & HANDLING
+            const contactForm = document.getElementById('contact-form');
+            const formStatus = document.getElementById('form-status');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent actual submission
+
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                // Basic validation check
+                if (name === '' || email === '' || message === '') {
+                    showFormStatus('All fields are required.', 'error');
+                    return;
+                }
+
+                // Email format validation (Regex)
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    showFormStatus('Please enter a valid email address.', 'error');
+                    return;
+                }
+
+                // SIMULATED SUCCESS MESSAGE
+                // In production, this would be replaced by an AJAX/Fetch call to a backend service.
+                showFormStatus('Thank you, Ateka! Your inquiry has been received. I will review and respond shortly.', 'success');
+                contactForm.reset(); // Reset form fields
+            });
+
+            // Utility function for form status messages
+            function showFormStatus(message, type) {
+                formStatus.textContent = message;
+                formStatus.className = `form-status ${type}`; // Apply success or error class
+                formStatus.style.display = 'block';
+
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formStatus.style.display = 'none';
+                    formStatus.className = 'form-status'; // Reset classes
+                }, 6000);
+            }
+        });
+    </script>
+</body>
+</html>
